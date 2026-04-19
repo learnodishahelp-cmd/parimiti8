@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 7 Mensuration Quiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Oriya', 'Inter', sans-serif;
+            background: #f0fdf4;
+            min-height: 100vh;
+        }
+        .math-card {
+            background: #ffffff;
+            border-top: 8px solid #16a34a;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .option-btn {
+            transition: all 0.2s ease;
+            border: 2px solid #f1f5f9;
+        }
+        .correct {
+            background-color: #dcfce7 !important;
+            border-color: #22c55e !important;
+            color: #14532d !important;
+            font-weight: bold;
+        }
+        .wrong {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+            color: #7f1d1d !important;
+        }
+        .formula-box {
+            background: #f8fafc;
+            border-left: 4px solid #16a34a;
+            padding: 10px;
+            margin: 10px 0;
+            font-family: serif;
+        }
+    </style>
+</head>
+<body class="p-4 flex items-center justify-center min-h-screen">
+
+    <div id="app" class="w-full max-w-2xl">
+        <!-- Start Screen -->
+        <div id="start-screen" class="math-card rounded-3xl p-10 text-center">
+            <div class="mb-6 inline-block p-5 bg-green-100 rounded-full text-green-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+                </svg>
+            </div>
+            <h1 class="text-3xl font-bold text-slate-900 mb-2">ପରିମିତି (Mensuration)</h1>
+            <p class="text-green-700 font-medium mb-8">ସପ୍ତମ ଶ୍ରେଣୀ | ଆୟତକ୍ଷେତ୍ର, ବର୍ଗକ୍ଷେତ୍ର ଓ ବୃତ୍ତ</p>
+            
+            <button onclick="startQuiz()" class="w-full bg-green-700 hover:bg-green-800 text-white font-bold py-5 rounded-2xl shadow-xl transition-all active:scale-95 text-xl">
+                ଅଭ୍ୟାସ ଆରମ୍ଭ କରନ୍ତୁ 📐
+            </button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="hidden math-card rounded-3xl p-6 md:p-10">
+            <div class="flex justify-between items-center mb-6">
+                <span id="q-number" class="text-lg font-bold text-green-700"></span>
+                <div class="w-32 h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-green-600 transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <h2 id="question-text" class="text-xl md:text-2xl font-bold text-slate-800 mb-8 leading-snug min-h-[80px]"></h2>
+
+            <div id="options-container" class="grid grid-cols-1 gap-4"></div>
+
+            <div class="mt-10">
+                <button id="next-btn" onclick="nextQuestion()" class="hidden w-full bg-green-700 hover:bg-green-800 text-white font-bold py-4 rounded-2xl shadow-lg transition-all">
+                    ପରବର୍ତ୍ତୀ ପ୍ରଶ୍ନ →
+                </button>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="hidden math-card rounded-3xl p-10 text-center">
+            <div class="text-7xl mb-6">🎯</div>
+            <h2 class="text-3xl font-bold text-slate-800 mb-2">ଆପଣଙ୍କ ସ୍କୋର</h2>
+            <div class="text-6xl font-black text-green-700 mb-8" id="final-score">0/25</div>
+            <p class="text-lg text-slate-600 mb-10" id="result-msg"></p>
+            
+            <button onclick="location.reload()" class="w-full bg-slate-900 text-white font-bold py-5 rounded-2xl shadow-xl hover:bg-black transition-all">
+                ପୁଣିଥରେ ଚେଷ୍ଟା କରନ୍ତୁ
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const rawQuizData = [
+            { q: "ଏକ ଆୟତକ୍ଷେତ୍ରର ଦୈର୍ଘ୍ୟ 'L' ଏବଂ ପ୍ରସ୍ଥ 'B' ହେଲେ, ଏହାର ପରିସୀମା କେତେ?", a: ["$L \\times B$", "$2(L + B)$", "$L + B$", "$2LB$"], c: "$2(L + B)$" },
+            { q: "ଏକ ବର୍ଗକ୍ଷେତ୍ରର ବାହୁର ଦୈର୍ଘ୍ୟ ୫ ସେମି ହେଲେ, ଏହାର ପରିସୀମା କେତେ?", a: ["୧୦ ସେମି", "୨୦ ସେମି", "୨୫ ସେମି", "୧୫ ସେମି"], c: "୨୦ ସେମି" },
+            { q: "ବୃତ୍ତର ପରିଧି ନିର୍ଣ୍ଣୟ କରିବାର ସୂତ୍ରଟି କଣ?", a: ["$\\pi r^2$", "$2\\pi r$", "$\\pi d^2$", "$2\\pi d$"], c: "$2\\pi r$" },
+            { q: "ଏକ ସାମାନ୍ତରିକ ଚିତ୍ରର ଭୂମି 'b' ଏବଂ ଉଚ୍ଚତା 'h' ହେଲେ, ଏହାର କ୍ଷେତ୍ରଫଳ କେତେ?", a: ["$b \\times h$", "$\\frac{1}{2} bh$", "$2(b+h)$", "$b^2$"], c: "$b \\times h$" },
+            { q: "ଏକ ତ୍ରିଭୁଜର କ୍ଷେତ୍ରଫଳ ସୂତ୍ର କଣ?", a: ["$b \\times h$", "$\\frac{1}{2} \\times \\text{ଭୂମି} \\times \\text{ଉଚ୍ଚତା}$", "$a+b+c$", "$\\text{ବାହୁ}^2$"], c: "$\\frac{1}{2} \\times \\text{ଭୂମି} \\times \\text{ଉଚ୍ଚତା}$" },
+            { q: "ବୃତ୍ତର କ୍ଷେତ୍ରଫଳ ସୂତ୍ର କଣ?", a: ["$2\\pi r$", "$\\pi r^2$", "$\\pi d$", "$2\\pi r^2$"], c: "$\\pi r^2$" },
+            { q: "ଏକ ବର୍ଗକ୍ଷେତ୍ରର ପରିସୀମା ୪୦ ସେମି ହେଲେ, ଏହାର ଗୋଟିଏ ବାହୁ କେତେ?", a: ["୫ ସେମି", "୧୦ ସେମି", "୨୦ ସେମି", "୧୫ ସେମି"], c: "୧୦ ସେମି" },
+            { q: "$\\pi$ (ପାଇ) ର ପ୍ରାୟ ମାନ କେତେ?", a: ["$\\frac{22}{7}$", "$\\frac{7}{22}$", "୩.୫", "୨.୧"], c: "$\\frac{22}{7}$" },
+            { q: "ଆୟତକ୍ଷେତ୍ରର କ୍ଷେତ୍ରଫଳ ସୂତ୍ରଟି କଣ?", a: ["$\text{ଦୈର୍ଘ୍ୟ} + \text{ପ୍ରସ୍ଥ}$", "$2(\text{ଦୈର୍ଘ୍ୟ} + \text{ପ୍ରସ୍ଥ})$", "$\text{ଦୈର୍ଘ୍ୟ} \\times \text{ପ୍ରସ୍ଥ}$", "$\text{ଦୈର୍ଘ୍ୟ}^2$"], c: "$\text{ଦୈର୍ଘ୍ୟ} \\times \text{ପ୍ରସ୍ଥ}$" },
+            { q: "ଏକ ବୃତ୍ତର ବ୍ୟାସାର୍ଦ୍ଧ ୭ ସେମି ହେଲେ, ଏହାର ବ୍ୟାସ କେତେ?", a: ["୭ ସେମି", "୧୪ ସେମି", "୨୧ ସେମି", "୪୯ ସେମି"], c: "୧୪ ସେମି" },
+            { q: "ଏକ ବର୍ଗକ୍ଷେତ୍ରର ବାହୁ ୬ ସେମି ହେଲେ, ଏହାର କ୍ଷେତ୍ରଫଳ କେତେ?", a: ["୨୪ ବର୍ଗ ସେମି", "୩୬ ବର୍ଗ ସେମି", "୧୨ ବର୍ଗ ସେମି", "୧୮ ବର୍ଗ ସେମି"], c: "୩୬ ବର୍ଗ ସେମି" },
+            { q: "ସମକୋଣୀ ତ୍ରିଭୁଜର କ୍ଷେତ୍ରଫଳ କେଉଁ ଦୁଇଟି ବାହୁର ଗୁଣଫଳର ଅଧା?", a: ["କର୍ଣ୍ଣ ଓ ଭୂମି", "ଭୂମି ଓ ଉଚ୍ଚତା", "ସମସ୍ତ ବାହୁ", "କୌଣସିଟି ନୁହେଁ"], c: "ଭୂମି ଓ ଉଚ୍ଚତା" },
+            { q: "ବୃତ୍ତର ବ୍ୟାସ ତା'ର ବ୍ୟାସାର୍ଦ୍ଧର କେତେ ଗୁଣ?", a: ["ଅଧା", "ଦୁଇ ଗୁଣ", "ତିନି ଗୁଣ", "ସମାନ"], c: "ଦୁଇ ଗୁଣ" },
+            { q: "ଏକ ଆୟତକ୍ଷେତ୍ରର ଦୈର୍ଘ୍ୟ ୧୦ ସେମି ଓ ପ୍ରସ୍ଥ ୫ ସେମି ହେଲେ, କ୍ଷେତ୍ରଫଳ କେତେ?", a: ["୩୦ ବର୍ଗ ସେମି", "୫୦ ବର୍ଗ ସେମି", "୧୫ ବର୍ଗ ସେମି", "୨୫ ବର୍ଗ ସେମି"], c: "୫୦ ବର୍ଗ ସେମି" },
+            { q: "୧ ବର୍ଗ ମିଟର ସମାନ କେତେ ବର୍ଗ ସେମି?", a: ["୧୦୦", "୧୦୦୦", "୧୦୦୦୦", "୧୦"], c: "୧୦୦୦୦" },
+            { q: "ବୃତ୍ତର କେନ୍ଦ୍ର ଦେଇ ଯାଇଥିବା ଜ୍ୟାକୁ କଣ କୁହାଯାଏ?", a: ["ବ୍ୟାସାର୍ଦ୍ଧ", "ବ୍ୟାସ", "ପରିଧି", "ଚାପ"], c: "ବ୍ୟାସ" },
+            { q: "ଏକ ବର୍ଗକ୍ଷେତ୍ରର କ୍ଷେତ୍ରଫଳ ୬୪ ବର୍ଗ ସେମି ହେଲେ, ବାହୁ କେତେ?", a: ["୬ ସେମି", "୮ ସେମି", "୧୬ ସେମି", "୩୨ ସେମି"], c: "୮ ସେମି" },
+            { q: "ସମବାହୁ ତ୍ରିଭୁଜର ପରିସୀମା କଣ?", a: ["$2 \\times \text{ବାହୁ}$", "$3 \\times \text{ବାହୁ}$", "$4 \\times \text{ବାହୁ}$", "$\text{ବାହୁ}^2$"], c: "$3 \\times \text{ବାହୁ}$" },
+            { q: "ବୃତ୍ତର ବ୍ୟାସ 'd' ହେଲେ, ପରିଧି କେତେ?", a: ["$\\pi d$", "$2\\pi d$", "$\\frac{\\pi}{d}$", "$\\pi d^2$"], c: "$\\pi d$" },
+            { q: "ଏକ ଆୟତକ୍ଷେତ୍ରର ପରିସୀମା ୩୦ ସେମି ଓ ଦୈର୍ଘ୍ୟ ୧୦ ସେମି ହେଲେ, ପ୍ରସ୍ଥ କେତେ?", a: ["୫ ସେମି", "୧୦ ସେମି", "୨୦ ସେମି", "୧୫ ସେମି"], c: "୫ ସେମି" },
+            { q: "ତ୍ରିଭୁଜର ତିନି ବାହୁର ସମଷ୍ଟିକୁ କଣ କୁହାଯାଏ?", a: ["କ୍ଷେତ୍ରଫଳ", "ପରିସୀମା", "ଉଚ୍ଚତା", "ଶୀର୍ଷବିନ୍ଦୁ"], c: "ପରିସୀମା" },
+            { q: "ଏକ ବୃତ୍ତର ବ୍ୟାସାର୍ଦ୍ଧ ୧୪ ସେମି ହେଲେ ପରିଧି କେତେ? ($\\pi = 22/7$)", a: ["୪୪ ସେମି", "୮୮ ସେମି", "୧୫୪ ସେମି", "୬୧୬ ସେମି"], c: "୮୮ ସେମି" },
+            { q: "କ୍ଷେତ୍ରଫଳର ଏକକ ସାଧାରଣତଃ କଣ ହୋଇଥାଏ?", a: ["ସେମି", "ମିଟର", "ବର୍ଗ ଏକକ", "ଘନ ଏକକ"], c: "ବର୍ଗ ଏକକ" },
+            { q: "ଏକ ପ୍ୟାଣ୍ଟ୍ ତିଆରି ପାଇଁ କପଡ଼ାର ମାପ କେଉଁଥିରେ ନିଆଯାଏ?", a: ["ପରିସୀମା", "କ୍ଷେତ୍ରଫଳ", "ଓଜନ", "ଆୟତନ"], c: "କ୍ଷେତ୍ରଫଳ" },
+            { q: "ସାମାନ୍ତରିକ ଚିତ୍ରର କର୍ଣ୍ଣ ଏହାକୁ କେତୋଟି ସମାନ କ୍ଷେତ୍ରଫଳ ବିଶିଷ୍ଟ ତ୍ରିଭୁଜରେ ବିଭକ୍ତ କରେ?", a: ["୧", "୨", "୩", "୪"], c: "୨" }
+        ];
+
+        let quizQuestions = [];
+        let currentIdx = 0;
+        let score = 0;
+        let answered = false;
+
+        function toOdiaNumeral(n) {
+            const odiaDigits = ['୦', '୧', '୨', '୩', '୪', '୫', '୬', '୭', '୮', '୯'];
+            return n.toString().split('').map(digit => odiaDigits[parseInt(digit)]).join('');
+        }
+
+        function shuffle(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function startQuiz() {
+            quizQuestions = shuffle([...rawQuizData]);
+            currentIdx = 0;
+            score = 0;
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            answered = false;
+            const q = quizQuestions[currentIdx];
+            document.getElementById('q-number').innerText = `ପ୍ରଶ୍ନ: ${toOdiaNumeral(currentIdx + 1)} / ୨୫`;
+            document.getElementById('question-text').innerText = q.q;
+            document.getElementById('next-btn').classList.add('hidden');
+            document.getElementById('progress-bar').style.width = `${((currentIdx + 1) / 25) * 100}%`;
+
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            const shuffledOpts = shuffle([...q.a]);
+            shuffledOpts.forEach((opt) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn w-full text-left p-4 rounded-xl font-medium text-slate-700 bg-white hover:bg-green-50 flex items-center shadow-sm text-lg';
+                btn.innerHTML = opt;
+                btn.onclick = () => checkAnswer(opt, btn);
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selected, btn) {
+            if (answered) return;
+            answered = true;
+
+            const correct = quizQuestions[currentIdx].c;
+            const allBtns = document.querySelectorAll('.option-btn');
+
+            if (selected === correct) {
+                btn.classList.add('correct');
+                score++;
+            } else {
+                btn.classList.add('wrong');
+                allBtns.forEach(b => { 
+                    if (b.innerHTML === correct) b.classList.add('correct'); 
+                });
+            }
+
+            document.getElementById('next-btn').classList.remove('hidden');
+            if (currentIdx === 24) document.getElementById('next-btn').innerText = "ଫଳାଫଳ ଦେଖନ୍ତୁ";
+        }
+
+        function nextQuestion() {
+            currentIdx++;
+            if (currentIdx < 25) showQuestion();
+            else showResult();
+        }
+
+        function showResult() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            document.getElementById('final-score').innerText = `${toOdiaNumeral(score)} / ୨୫`;
+            
+            let msg = "";
+            if (score >= 20) msg = "ବହୁତ ବଢିଆ! ଆପଣ ପରିମିତି ବିଷୟରେ ଭଲ ଭାବେ ବୁଝିଛନ୍ତି।";
+            else if (score >= 12) msg = "ଭଲ ଚେଷ୍ଟା! ସୂତ୍ରଗୁଡ଼ିକୁ ଆଉ ଥରେ ମନେ ପକାନ୍ତୁ।";
+            else msg = "ପୁଣିଥରେ ଅଭ୍ୟାସ କରନ୍ତୁ ଏବଂ ସୂତ୍ରଗୁଡ଼ିକୁ ଖାତାରେ ଲେଖି ମନେ ରଖନ୍ତୁ।";
+            document.getElementById('result-msg').innerText = msg;
+        }
+    </script>
+</body>
+</html>
